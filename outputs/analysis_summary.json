@@ -1,0 +1,80 @@
+{
+  "data_path": "E:\\.Data\\Data\\diem_thi_thpt_2024.csv",
+  "shape": {
+    "rows": 1061605,
+    "columns": 25
+  },
+  "cleaning_report": {
+    "original_rows": 1061605,
+    "clean_rows": 1061605,
+    "removed_rows": 0,
+    "duplicate_sbd": 0,
+    "invalid_scores": {
+      "toan": 0,
+      "ngu_van": 0,
+      "ngoai_ngu": 0,
+      "vat_li": 0,
+      "hoa_hoc": 0,
+      "sinh_hoc": 0,
+      "lich_su": 0,
+      "dia_li": 0,
+      "gdcd": 0
+    },
+    "missing_values": {
+      "sbd": 0,
+      "toan": 15992,
+      "ngu_van": 11504,
+      "ngoai_ngu": 148900,
+      "vat_li": 715990,
+      "hoa_hoc": 715087,
+      "sinh_hoc": 719227,
+      "lich_su": 355391,
+      "dia_li": 356923,
+      "gdcd": 477996,
+      "ma_ngoai_ngu": 148900,
+      "province_code": 0,
+      "province_original": 0,
+      "province": 0
+    }
+  },
+  "insights": [
+    "Mon kho nhat theo diem trung binh la ngoai_ngu (mean=5.52); mon de nhat la gdcd (mean=8.16).",
+    "Mon phan hoa manh nhat theo do lech chuan la ngoai_ngu (std=1.88).",
+    "Phan phoi lech phai ro nhat o ngoai_ngu (skew=0.29); lech trai ro nhat o gdcd (skew=-0.95).",
+    "Tinh/thanh co diem trung binh cao nhat la Tinh Ninh Binh (7.22); thap nhat la Tinh Ha Giang (5.69).",
+    "Cac tinh/thanh co mean cach xa mat bang chung (|z|>2): Tinh Ninh Binh, Tinh Ha Giang.",
+    "To hop co diem trung binh cao nhat la C00 (mean=20.95).",
+    "To hop co do phan tan cao nhat la D01 (std=3.63), ham y canh tranh/phan loai manh hon.",
+    "Cap mon tuong quan manh nhat la lich_su va dia_li (r=0.66).",
+    "Ty le diem liet (<1) cao nhat nam o sinh_hoc (0.01%)."
+  ],
+  "table_paths": {
+    "cleaned_sample": "E:\\.Data\\outputs\\tables\\cleaned_sample.csv",
+    "subject_stats": "E:\\.Data\\outputs\\tables\\subject_stats.csv",
+    "participation": "E:\\.Data\\outputs\\tables\\participation.csv",
+    "province_stats": "E:\\.Data\\outputs\\tables\\province_stats.csv",
+    "combination_stats": "E:\\.Data\\outputs\\tables\\combination_stats.csv",
+    "correlation": "E:\\.Data\\outputs\\tables\\correlation.csv",
+    "top_bottom_pattern": "E:\\.Data\\outputs\\tables\\top_bottom_pattern.csv",
+    "outliers": "E:\\.Data\\outputs\\tables\\outliers.csv",
+    "outlier_rows_sample": "E:\\.Data\\outputs\\tables\\outlier_rows_sample.csv",
+    "cluster_profile": "E:\\.Data\\outputs\\tables\\cluster_profile.csv",
+    "pca_explained": "E:\\.Data\\outputs\\tables\\pca_explained.csv",
+    "pca_sample": "E:\\.Data\\outputs\\tables\\pca_sample.csv"
+  },
+  "figure_paths": [
+    "E:\\.Data\\outputs\\figures\\hist_toan.png",
+    "E:\\.Data\\outputs\\figures\\hist_ngu_van.png",
+    "E:\\.Data\\outputs\\figures\\hist_ngoai_ngu.png",
+    "E:\\.Data\\outputs\\figures\\hist_vat_li.png",
+    "E:\\.Data\\outputs\\figures\\hist_hoa_hoc.png",
+    "E:\\.Data\\outputs\\figures\\hist_sinh_hoc.png",
+    "E:\\.Data\\outputs\\figures\\hist_lich_su.png",
+    "E:\\.Data\\outputs\\figures\\hist_dia_li.png",
+    "E:\\.Data\\outputs\\figures\\hist_gdcd.png",
+    "E:\\.Data\\outputs\\figures\\boxplot_subjects.png",
+    "E:\\.Data\\outputs\\figures\\province_top_bottom.png",
+    "E:\\.Data\\outputs\\figures\\correlation_heatmap.png",
+    "E:\\.Data\\outputs\\figures\\combination_distributions.png"
+  ]
+}

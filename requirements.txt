@@ -1,0 +1,42 @@
+# Core data handling
+numpy
+pandas
+pyarrow
+openpyxl
+xlrd
+xlsxwriter
+
+# Data cleaning and validation
+scipy
+python-dateutil
+missingno
+pyjanitor
+great-expectations
+
+# Visualization
+matplotlib
+seaborn
+plotly
+altair
+
+# Statistical analysis
+statsmodels
+pingouin
+
+# Machine learning
+scikit-learn
+xgboost
+lightgbm
+catboost
+imbalanced-learn
+
+# Notebook and interactive analysis
+jupyter
+jupyterlab
+ipykernel
+notebook
+
+# Utility and progress
+tqdm
+joblib
+requests
