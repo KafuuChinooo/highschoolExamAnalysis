@@ -84,3 +84,51 @@ def plot_combination_distributions(df: pd.DataFrame, output_dir: Path = FIGURE_D
     ax.set_xlabel("Tong diem")
     ax.set_ylabel("Mat do")
     return _save(fig, output_dir / "combination_distributions.png")
+
+
+def plot_cluster_profiles(cluster_profile: pd.DataFrame, output_dir: Path = FIGURE_DIR) -> Path:
+    available = [subject for subject in SUBJECTS if subject in cluster_profile.columns]
+    long_df = cluster_profile.melt(
+        id_vars=["cluster", "archetype"],
+        value_vars=available,
+        var_name="subject",
+        value_name="mean_score",
+    ).dropna(subset=["mean_score"])
+    long_df["cluster_label"] = "Cluster " + long_df["cluster"].astype(str) + " - " + long_df["archetype"]
+
+    fig, ax = plt.subplots(figsize=(12, 6))
+    sns.lineplot(data=long_df, x="subject", y="mean_score", hue="cluster_label", marker="o", ax=ax)
+    ax.set_title("Cluster profiles by subject")
+    ax.set_xlabel("Subject")
+    ax.set_ylabel("Mean score")
+    ax.set_ylim(0, 10)
+    ax.tick_params(axis="x", rotation=30)
+    ax.legend(title="Cluster", bbox_to_anchor=(1.02, 1), loc="upper left")
+    return _save(fig, output_dir / "cluster_profiles.png")
+
+
+def plot_cluster_subject_bars(cluster_profile: pd.DataFrame, output_dir: Path = FIGURE_DIR) -> Path:
+    available = [subject for subject in SUBJECTS if subject in cluster_profile.columns]
+    long_df = cluster_profile.melt(
+        id_vars=["cluster", "archetype"],
+        value_vars=available,
+        var_name="subject",
+        value_name="mean_score",
+    ).dropna(subset=["mean_score"])
+    long_df["cluster_label"] = "Cluster " + long_df["cluster"].astype(str) + "\n" + long_df["archetype"]
+
+    fig, axes = plt.subplots(2, 2, figsize=(14, 8), sharey=True)
+    axes = axes.flatten()
+    for ax, (_, part) in zip(axes, long_df.groupby("cluster_label", sort=False)):
+        sns.barplot(data=part, x="subject", y="mean_score", ax=ax, color="#4c78a8")
+        ax.set_title(part["cluster_label"].iloc[0])
+        ax.set_xlabel("")
+        ax.set_ylabel("Mean score")
+        ax.set_ylim(0, 10)
+        ax.tick_params(axis="x", rotation=30)
+
+    for ax in axes[len(long_df["cluster_label"].unique()):]:
+        ax.axis("off")
+
+    fig.suptitle("Mean subject scores within each student cluster", y=1.02)
+    return _save(fig, output_dir / "cluster_subject_bars.png")

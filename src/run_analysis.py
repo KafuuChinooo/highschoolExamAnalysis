@@ -21,6 +21,8 @@ from eda import (
 from features import add_features
 from load_data import load_exam_data
 from visualize import (
+    plot_cluster_profiles,
+    plot_cluster_subject_bars,
     plot_combination_distributions,
     plot_correlation_heatmap,
     plot_province_bar,
@@ -78,6 +80,8 @@ def run_pipeline(data_path: str | Path = DEFAULT_DATA_PATH) -> dict:
         figure_paths.append(str(province_fig))
     figure_paths.append(str(plot_correlation_heatmap(corr)))
     figure_paths.append(str(plot_combination_distributions(df)))
+    figure_paths.append(str(plot_cluster_profiles(cluster_profile)))
+    figure_paths.append(str(plot_cluster_subject_bars(cluster_profile)))
 
     summary = {
         "data_path": str(Path(data_path).resolve()),

@@ -42,10 +42,12 @@
     "Mon phan hoa manh nhat theo do lech chuan la ngoai_ngu (std=1.88).",
     "Phan phoi lech phai ro nhat o ngoai_ngu (skew=0.29); lech trai ro nhat o gdcd (skew=-0.95).",
     "Tinh/thanh co diem trung binh cao nhat la Tinh Ninh Binh (7.22); thap nhat la Tinh Ha Giang (5.69).",
+    "Chenh lech diem trung binh giua tinh/thanh cao nhat va thap nhat la 1.54; std giua cac tinh/thanh la 0.32.",
     "Cac tinh/thanh co mean cach xa mat bang chung (|z|>2): Tinh Ninh Binh, Tinh Ha Giang.",
     "To hop co diem trung binh cao nhat la C00 (mean=20.95).",
     "To hop co do phan tan cao nhat la D01 (std=3.63), ham y canh tranh/phan loai manh hon.",
     "Cap mon tuong quan manh nhat la lich_su va dia_li (r=0.66).",
+    "Cap mon tuong quan yeu nhat la ngoai_ngu va hoa_hoc (r=0.06), goi y hoc sinh co xu huong lech theo cum mon.",
     "Ty le diem liet (<1) cao nhat nam o sinh_hoc (0.01%)."
   ],
   "table_paths": {
@@ -75,6 +77,8 @@
     "E:\\.Data\\outputs\\figures\\boxplot_subjects.png",
     "E:\\.Data\\outputs\\figures\\province_top_bottom.png",
     "E:\\.Data\\outputs\\figures\\correlation_heatmap.png",
-    "E:\\.Data\\outputs\\figures\\combination_distributions.png"
+    "E:\\.Data\\outputs\\figures\\combination_distributions.png",
+    "E:\\.Data\\outputs\\figures\\cluster_profiles.png",
+    "E:\\.Data\\outputs\\figures\\cluster_subject_bars.png"
   ]
 }

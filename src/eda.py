@@ -163,10 +163,13 @@ def generate_insights(
     if not province_stats.empty:
         top = province_stats.iloc[0]
         bottom = province_stats.iloc[-1]
+        province_gap = top["mean_score"] - bottom["mean_score"]
+        province_std = province_stats["mean_score"].std()
         outlier_provinces = province_stats[province_stats["z_mean_score"].abs() > 2][PROVINCE_COL].tolist()
         insights.append(
             f"Tinh/thanh co diem trung binh cao nhat la {top[PROVINCE_COL]} ({top['mean_score']:.2f}); thap nhat la {bottom[PROVINCE_COL]} ({bottom['mean_score']:.2f})."
         )
+        insights.append(f"Chenh lech diem trung binh giua tinh/thanh cao nhat va thap nhat la {province_gap:.2f}; std giua cac tinh/thanh la {province_std:.2f}.")
         if outlier_provinces:
             insights.append("Cac tinh/thanh co mean cach xa mat bang chung (|z|>2): " + ", ".join(outlier_provinces[:10]) + ".")
     if not combo_stats.empty:
@@ -177,8 +180,10 @@ def generate_insights(
     if not corr.empty:
         corr_pairs = corr.where(np.triu(np.ones(corr.shape), k=1).astype(bool)).stack().sort_values(ascending=False)
         if not corr_pairs.empty:
-            pair = corr_pairs.index[0]
-            insights.append(f"Cap mon tuong quan manh nhat la {pair[0]} va {pair[1]} (r={corr_pairs.iloc[0]:.2f}).")
+            strongest_pair = corr_pairs.index[0]
+            weakest_pair = corr_pairs.index[-1]
+            insights.append(f"Cap mon tuong quan manh nhat la {strongest_pair[0]} va {strongest_pair[1]} (r={corr_pairs.iloc[0]:.2f}).")
+            insights.append(f"Cap mon tuong quan yeu nhat la {weakest_pair[0]} va {weakest_pair[1]} (r={corr_pairs.iloc[-1]:.2f}), goi y hoc sinh co xu huong lech theo cum mon.")
     if not outliers.empty:
         max_liet = outliers.sort_values("diem_liet_rate", ascending=False).iloc[0]
         insights.append(f"Ty le diem liet (<1) cao nhat nam o {max_liet['subject']} ({max_liet['diem_liet_rate']:.2%}).")
